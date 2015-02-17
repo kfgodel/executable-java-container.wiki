@@ -44,7 +44,7 @@ public class ExecutableMain {
 
 # Dependencies
 
-WrapperManager is the class that allows you to communicate with the container and can manage the JVM your code runs into (stopping, restarting, and a bunch of other stuff [check Tanuki's page for details](http://wrapper.tanukisoftware.com/doc/english/example.html#TestWrapper-internal) ).  
+WrapperManager is the class that allows you to communicate with the container and can manage the JVM your code runs into (stop, restart, and a other cool stuff [check Tanuki's page for details](http://wrapper.tanukisoftware.com/doc/english/example.html#TestWrapper-internal) ).  
 It's an optional class (you don't need it if not messing with the VM), but if you do, you will need to include its jar as a dependency:  
 
 ```xml
