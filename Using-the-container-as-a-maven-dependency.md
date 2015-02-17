@@ -297,6 +297,8 @@ Oh, I almost forgot. I'm using these versions for the plugins:
   </properties>
 ```
 
+Check the [example pom file](https://github.com/kfgodel/executable-java/blob/master/pom.xml) to compare with yours if it doesen't work.
+
 ## End result
 
 > mvn package  
@@ -319,3 +321,5 @@ Check that everything worked by unziping the file on any folder and then:
 > Wrapper.bat  
 
 (if you are on windows)
+
+See [running as a service](https://github.com/kfgodel/executable-java-container/wiki/Running-as-a-service) if you need help on installing the app as a service in your platform
