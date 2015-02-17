@@ -174,4 +174,103 @@ The jar is executable, but it doesn't contain any dependency class. In order to 
 
 That will make us our executable jar with dependencies. At this point, if you test it on the console with `java -jar executable-app.jar` it should work as expected. If it doesn't, there's probably a resource conflict you need to solve, or a missing dependency in the pom. Once you solve that obstacle, the rest is easy.
 
+**The order you declare the plugins in the pom file is important!** Use the numbers in the comments as a guide or check the [example pom file](https://github.com/kfgodel/executable-java/blob/master/pom.xml).  
+
 ### Executable app packaging
+The last piece of the puzzle is packaging your app in the container. To do so, we will need to add two more steps. One to unpack the original container, and one to repack the container with your app as final result.
+
+```xml
+        <!-- Unpack the container as binary dependency -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <version>${version.plugin.dependency}</version>
+            <executions>
+                <execution>
+                    <id>copy-dependency</id>
+                    <phase>compile</phase>
+                    <goals>
+                        <goal>unpack</goal>
+                    </goals>
+                    <configuration>
+                        <artifactItems>
+                            <artifactItem>
+                                <groupId>ar.com.kfgodel</groupId>
+                                <artifactId>executable-container</artifactId>
+                                <version>0.1-SNAPSHOT</version>
+                                <type>zip</type>
+                                <overWrite>true</overWrite>
+                                <outputDirectory>target/unpacked</outputDirectory>
+                            </artifactItem>
+                        </artifactItems>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+```
+This step will happen on the *compile phase* in order to guarantee that is unpacked when the *package phase* starts.  
+So when the *package phase* start it will generate the executable jar, it will put all the dependencies in with the shade plugin, and finally:
+
+```xml
+        <!-- 3º Repackage the container with the final app jar -->
+        <plugin>
+            <artifactId>maven-assembly-plugin</artifactId>
+            <version>${version.plugin.assembly}</version>
+            <executions>
+                <execution>
+                    <id>generate-assembly</id>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>single</goal>
+                    </goals>
+                </execution>
+            </executions>
+            <configuration>
+                <descriptors>
+                    <descriptor>src/assembly/descriptor.xml</descriptor>
+                </descriptors>
+                <finalName>${project.artifactId}</finalName>
+                <appendAssemblyId>false</appendAssemblyId>
+                <outputDirectory>target</outputDirectory>
+            </configuration>
+        </plugin>
+``` 
+For this final step to work, you need to include the descriptor file `src/assembly/descriptor.xml` that tells the plugin how you want the zip file.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2 http://maven.apache.org/xsd/assembly-1.1.2.xsd">
+
+    <id>zip-package</id>
+
+    <formats>
+        <format>zip</format>
+    </formats>
+
+    <!-- Include the app name as a root folder inside the zip file -->
+    <includeBaseDirectory>true</includeBaseDirectory>
+
+    <fileSets>
+        <fileSet>
+            <directory>target/unpacked</directory>
+            <outputDirectory></outputDirectory>
+            <includes>
+                <include>**/*</include>
+            </includes>
+            <excludes>
+                <exclude>app/executable-app.jar</exclude>
+            </excludes>
+        </fileSet>
+        <!-- Replace the example app with our own -->
+        <fileSet>
+            <directory>target</directory>
+            <outputDirectory>app</outputDirectory>
+            <includes>
+                <include>executable-app.jar</include>
+            </includes>
+        </fileSet>
+    </fileSets>
+</assembly>
+```
