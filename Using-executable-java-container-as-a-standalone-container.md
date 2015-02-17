@@ -31,7 +31,7 @@ jvm 1    | (         341) [WrapperJarAppMain   ] INFO  Press 'r' to restart the 
 
 
 # Create an executable uber-jar
-To deploy your application in the container you will need a single executable jar, that also includes all the dependencies. [Check the other tutorial](https://github.com/kfgodel/executable-java-container/wiki/Using-the-container-as-a-maven-dependency#generating-a-single-jar-with-everything) on how to do this.  
+To deploy your application in the container you will need a single executable jar, also including all your dependencies. [Check the other tutorial](https://github.com/kfgodel/executable-java-container/wiki/Using-the-container-as-a-maven-dependency#generating-a-single-jar-with-everything) on how to do this.  
 
 Once you have a single jar that's executable, you need to rename it to *executable-app.jar* to be deployable.  
 Check that's it's deployable with the following command:  
