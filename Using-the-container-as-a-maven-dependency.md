@@ -92,7 +92,86 @@ In the example I'm also using slf4j for logging output:
 In order to generate a self contained zip package with the application, we will need to tweak the build process a little.  
 In particular there are two *non standard* things we need to do:  
 
-* Generate a single jar for all your code **and** all your dependencies (this will be our executable application)
-* Package the executable container with your application in a zip file as the build process output  
+* Generate a single jar for all your code **and** all your dependencies (this will be our executable application). Also known as uber-jar.
+* Package the native container with your application in a zip file as the final ouput of the build process  
+(So the build process will generate two artifacts, the jar and the zip file)
 
-(So we actually have two outputs, the jar and the zip file)
+### Generating a single jar with everything
+The native executable container expects one single jar named "executable-app.jar" inside the app folder, so we need to make sure everything that's needed to run our code is contained in that jar, and that it's executable.  
+
+To make an executable jar, the jar manifest must include a reference to the class that's the entry point of your code:  
+```xml
+        <!-- 1º Executable jar -->
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>${version.plugin.jar}</version>
+        <configuration>
+          <!-- Needed to match container expected jar file -->
+          <finalName>executable-app</finalName>
+          <archive>
+            <manifest>
+              <addClasspath>true</addClasspath>
+              <mainClass>ar.com.kfgodel.executablejava.ExecutableMain</mainClass>
+            </manifest>
+              <manifestEntries>
+                <Build-JVM>${java.vm.name} - ${java.vm.vendor}</Build-JVM>
+                <Build-OS>${os.name} - Version: ${os.version}</Build-OS>
+                <Application-GroupId>${project.groupId}</Application-GroupId>
+                <Application-Artifact>${project.artifactId}</Application-Artifact>
+                <Application-Version>${project.version}</Application-Version>
+              </manifestEntries>
+          </archive>
+        </configuration>
+      </plugin>
+```
+I use to include extra metadata about the app itself (though it's not really needed) as manifest entries.  
+That will make us an executable jar, however if you test it in the console, you will probably get a class def found error.
+> java -jar executable-app.jar
+
+The jar is executable, but it doesn't contain any dependency class. In order to bundle the dependency code into our jar, we need to use maven shade plugin. This plugin not only packages everything in one single jar file, but it also allows you to merge conflicting resources in different jars (for instance xml contained in Spring jars).  
+
+```xml
+<!-- 2º Create uber-jar and solve spring conflicts -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>${version.plugin.shade}</version>
+            <configuration>
+                <filters>
+                    <filter>
+                        <artifact>*:*</artifact>
+                        <excludes>
+                            <exclude>META-INF/*.SF</exclude>
+                            <exclude>META-INF/*.DSA</exclude>
+                            <exclude>META-INF/*.RSA</exclude>
+                        </excludes>
+                    </filter>
+                </filters>
+            </configuration>
+            <executions>
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+                    <configuration>
+                        <transformers>
+                            <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                <resource>META-INF/spring.handlers</resource>
+                            </transformer>
+                            <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                <resource>META-INF/spring.schemas</resource>
+                            </transformer>
+                            <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                <resource>META-INF/spring.tooling</resource>
+                            </transformer>
+                        </transformers>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+```
+
+That will make us our executable jar with dependencies. At this point, if you test it on the console with `java -jar executable-app.jar` it should work as expected. If it doesn't, there's probably a resource conflict you need to solve, or a missing dependency in the pom. Once you solve that obstacle, the rest is easy.
+
+### Executable app packaging
