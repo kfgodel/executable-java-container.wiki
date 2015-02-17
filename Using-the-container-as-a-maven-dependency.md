@@ -199,7 +199,7 @@ The last piece of the puzzle is packaging your app in the container. To do so, w
                             <artifactItem>
                                 <groupId>ar.com.kfgodel</groupId>
                                 <artifactId>executable-container</artifactId>
-                                <version>0.1-SNAPSHOT</version>
+                                <version>0.1</version>
                                 <type>zip</type>
                                 <overWrite>true</overWrite>
                                 <outputDirectory>target/unpacked</outputDirectory>
