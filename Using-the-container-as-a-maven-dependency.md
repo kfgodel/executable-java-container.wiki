@@ -1,6 +1,8 @@
 Before we start you need to have some knowledge of [maven and what a pom file is for](http://maven.apache.org/guides/introduction/introduction-to-the-pom.html).  
 I will assume you are somehow familiar with maven (without being an expert), and of course, Java.
 
+This page explains how to bundle the container as part of your application. If you are looking for ways to use the container as a standalone [check here](https://github.com/kfgodel/executable-java-container/wiki/Using-executable-java-container-as-a-standalone-container).
+
 # Your code
 Start by creating a maven project with at least one class.  
 This class will be our entry point to the application, so we will need a main method:   
@@ -274,3 +276,42 @@ For this final step to work, you need to include the descriptor file `src/assemb
     </fileSets>
 </assembly>
 ```
+
+Oh, I almost forgot. I'm using these versions for the plugins:
+```xml
+  <properties>
+    <project.java.source>1.8</project.java.source>
+    <project.java.target>1.8</project.java.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    
+    <version.plugin.compiler>3.1</version.plugin.compiler>
+    <version.plugin.jar>2.4</version.plugin.jar>
+    <version.plugin.source>2.2.1</version.plugin.source>
+    <version.plugin.assembly>2.5.3</version.plugin.assembly>
+    <version.plugin.shade>2.3</version.plugin.shade>
+    <version.plugin.dependency>2.10</version.plugin.dependency>
+
+    <version.slf4j>1.7.6</version.slf4j>
+    <version.logback>1.1.1</version.logback>
+
+  </properties>
+```
+
+## End result
+
+> mvn package
+If everything went according to plan you should have at least two artifacts on your target directory
+```
+-rw-rw-r--  1 kfgodel kfgodel  738632 feb 17 11:55 executable-app.jar
+-rw-rw-r--  1 kfgodel kfgodel 3947116 feb 17 11:55 executable-java.zip
+```
+
+I usually use the zip file for the first intallation, and the jar file for replacing with new versions.
+
+Check that everything worked by unziping the file on any folder and then:
+> bin/wrapper.sh console
+(if you are on linux, mac)
+
+> cd bin
+> Wrapper.bat
+(if you are on windows)
