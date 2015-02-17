@@ -62,5 +62,27 @@ or
 
 
 # Services on windows
+On windows you have to install the service to use it:  
+* `bin\InstallService-NT.bat` and `bin\UninstallService-NT.bat` to Install or Uninstall the service  
 
-# Multiple instances
+No additioanl arguments are needed. The name and description for the service will be taken from the `conf\wrapper.conf` file. Go there if you want to customize your service name.
+
+After installing the service you can start, stop it from command line with
+* `bin\StartService-NT.bat` and `bin\StopService-NT.bat`to Start or stop the service  
+or by using the windows interface for that `services.msc`
+
+
+### Multiple instances
+If your machine host more than a service with the executable container then you may have a name clash for services. You fix that by changing the name **before installing** or **after uninstalling** the service. Never change it with the service installed as the name serves as ID.  
+
+Change the name of the service modifying the `conf\wrapper.conf` file:  
+```
+# Name of the service @app.name@
+wrapper.name=EXECUTABLE_CONTAINER
+
+# Display name of the service @app.long.name@
+wrapper.displayname=Executable java container
+
+# Description of the service @app.long.name@
+wrapper.description=Executable java container
+```
