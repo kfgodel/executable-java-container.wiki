@@ -5,7 +5,7 @@ I will assume you are somehow familiar with maven (without being an expert), and
 Start by creating a maven project with at least one class.  
 This class will be our entry point to the application, so we will need a main method:   
 
-```
+```java
 package ar.com.kfgodel.executablejava;
 
 import org.slf4j.Logger;
