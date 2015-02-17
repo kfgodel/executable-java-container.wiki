@@ -1,4 +1,5 @@
 This page describes how to use the executable container, as a standalone program in which you deploy your apps.
+(A java installation is required)
 
 # Install the container
 [Download the latest release](https://github.com/kfgodel/executable-java-container/releases) and unzip it in your desired location. (I will use `/usr/local/executable-container/` in this tutorial)
