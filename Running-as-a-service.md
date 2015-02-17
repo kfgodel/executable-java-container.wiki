@@ -57,7 +57,7 @@ exit 0
 
 Then to start or stop the service
 > sudo service servicename start  
-or
+or  
 > sudo /etc/init.d/servicename start
 
 
