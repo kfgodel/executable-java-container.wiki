@@ -73,7 +73,7 @@ or by using the windows interface for that `services.msc`
 
 
 ### Multiple instances
-If your machine host more than a service with the executable container then you may have a name clash for services. You fix that by changing the name **before installing** or **after uninstalling** the service. Never change it with the service installed as the name serves as ID.  
+If your machine hosts more than one service with the executable container, then you may have a name clash for services. You fix that by changing the name **before installing** or **after uninstalling** the service. Never change it with the service installed as the name serves as ID.  
 
 Change the name of the service modifying the `conf\wrapper.conf` file:  
 ```
