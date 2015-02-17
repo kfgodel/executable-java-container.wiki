@@ -299,7 +299,7 @@ Oh, I almost forgot. I'm using these versions for the plugins:
 
 ## End result
 
-> mvn package
+> mvn package  
 
 If everything went according to plan you should have at least two artifacts on your target directory
 ```
@@ -310,12 +310,12 @@ If everything went according to plan you should have at least two artifacts on y
 I usually use the zip file for the first intallation, and the jar file for replacing with new versions.
 
 Check that everything worked by unziping the file on any folder and then:
-> bin/wrapper.sh console
+> bin/wrapper.sh console  
 
 (if you are on linux, mac)
 
-> cd bin
+> cd bin  
 
-> Wrapper.bat
+> Wrapper.bat  
 
 (if you are on windows)
