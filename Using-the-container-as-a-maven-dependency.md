@@ -300,6 +300,7 @@ Oh, I almost forgot. I'm using these versions for the plugins:
 ## End result
 
 > mvn package
+
 If everything went according to plan you should have at least two artifacts on your target directory
 ```
 -rw-rw-r--  1 kfgodel kfgodel  738632 feb 17 11:55 executable-app.jar
@@ -310,8 +311,11 @@ I usually use the zip file for the first intallation, and the jar file for repla
 
 Check that everything worked by unziping the file on any folder and then:
 > bin/wrapper.sh console
+
 (if you are on linux, mac)
 
 > cd bin
+
 > Wrapper.bat
+
 (if you are on windows)
