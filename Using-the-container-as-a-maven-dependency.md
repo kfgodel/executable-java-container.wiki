@@ -4,7 +4,8 @@ I will assume you are somehow familiar with maven (without being an expert), and
 # Your code
 Start by creating a maven project with at least one class.  
 This class will be our entry point to the application, so we will need a main method:   
-`
+
+```
 package ar.com.kfgodel.executablejava;
 
 import org.slf4j.Logger;
@@ -39,4 +40,4 @@ public class ExecutableMain {
         }
     }
 }
-`
+```
