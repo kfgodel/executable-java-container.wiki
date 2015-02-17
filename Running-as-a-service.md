@@ -65,7 +65,7 @@ or
 On windows you have to install the service to use it:  
 * `bin\InstallService-NT.bat` and `bin\UninstallService-NT.bat` to Install or Uninstall the service  
 
-No additioanl arguments are needed. The name and description for the service will be taken from the `conf\wrapper.conf` file. Go there if you want to customize your service name.
+No additional arguments are needed. The name and description for the service will be taken from the `conf\wrapper.conf` file. Go there if you want to customize your service name.
 
 After installing the service you can start, stop it from command line with
 * `bin\StartService-NT.bat` and `bin\StopService-NT.bat`to Start or stop the service  
