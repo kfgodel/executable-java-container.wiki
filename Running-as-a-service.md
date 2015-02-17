@@ -7,7 +7,7 @@ To be ubuntu compliant in my linux machine I create a little script
 
 > sudo vim /etc/init.d/servicename  
 
-´´´bash
+```bash
 #! /bin/sh
 ### BEGIN INIT INFO
 # Provides:          servicename
