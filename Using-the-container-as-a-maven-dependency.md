@@ -88,3 +88,11 @@ In the example I'm also using slf4j for logging output:
     </dependency>
 ```
 
+# Customizing the build process
+In order to generate a self contained zip package with the application, we will need to tweak the build process a little.  
+In particular there are two *non standard* things we need to do:  
+
+* Generate a single jar for all your code **and** all your dependencies (this will be our executable application)
+* Package the executable container with your application in a zip file as the build process output  
+
+(So we actually have two outputs, the jar and the zip file)
